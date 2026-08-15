@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کوروش مدیا | Cyrus Media</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Font: Vazir (وزیر) برای فارسی زیبا -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+                   RESET & BASE
+                   ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            background: #0c0a09;
+            color: #e6dccf;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1916;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a86a;
+            border-radius: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ============================================================
+                   UTILITY
+                   ============================================================ */
+        .gold {
+            color: #d4af37;
+        }
+        .gold-bg {
+            background: linear-gradient(135deg, #d4af37, #b8962c);
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #a5853a);
+            margin: 12px auto 0;
+            border-radius: 10px;
+        }
+        .section-title i {
+            color: #d4af37;
+            margin-left: 16px;
+        }
+
+        /* ============================================================
+                   PRELOADER (ظاهر شدن تدریجی)
+                   ============================================================ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0c0a09;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+        .preloader.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .preloader .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid #2a1f18;
+            border-top: 5px solid #d4af37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ============================================================
+                   HERO / HEADER
+                   ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at 30% 30%, #1e1712, #0a0807);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+            border-bottom: 3px solid #c9a86a;
+        }
+
+        .hero::before {
+            content: '♛';
+            font-size: 28rem;
+            color: rgba(212, 175, 55, 0.04);
+            position: absolute;
+            left: -80px;
+            bottom: -120px;
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+
+        .hero .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.04"><path d="M20,20 L30,10 L40,20 L30,30 Z M70,70 L80,60 L90,70 L80,80 Z M45,45 L55,35 L65,45 L55,55 Z" fill="%23d4af37"/></svg>');
+            background-size: 300px 300px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1.4s ease;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero .logo-main {
+            font-size: 5.5rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: #f5e7d3;
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.15);
+        }
+        .hero .logo-main span {
+            color: #d4af37;
+        }
+
+        .hero .logo-sub {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #b8a58a;
+            letter-spacing: 10px;
+            margin-top: -6px;
+        }
+        .hero .logo-sub i {
+            color: #c9a86a;
+            margin: 0 14px;
+        }
+
+        .hero .divider-line {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 25px auto;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cfc1ab;
+            font-style: italic;
+        }
+        .hero .tagline i {
+            color: #d4af37;
+            margin: 0 10px;
+        }
+
+        .hero .btn-cyrus {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 50px;
+            border: 2px solid #d4af37;
+            border-radius: 60px;
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            transition: 0.4s;
+            background: transparent;
+            cursor: pointer;
+        }
+        .hero .btn-cyrus:hover {
+            background: #d4af37;
+            color: #0c0a09;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+            transform: scale(1.04);
+        }
+
+        /* ============================================================
+                   NAVBAR (Sticky)
+                   ============================================================ */
+        .navbar {
+            background: rgba(12, 10, 9, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 14px 0;
+            border-bottom: 1px solid #2f241c;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            transition: 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: #d4c5b2;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 6px 18px;
+            border-radius: 40px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .navbar a i {
+            margin-left: 10px;
+            color: #c9a86a;
+        }
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: 0.3s;
+            transform: translateX(50%);
+        }
+        .navbar a:hover::after {
+            width: 70%;
+        }
+        .navbar a:hover {
+            color: #f5e7d3;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        /* ============================================================
+                   QUOTE HERO CARD
+                   ============================================================ */
+        .quote-hero {
+            background: linear-gradient(145deg, #1f1914, #14100d);
+            border-right: 8px solid #d4af37;
+            padding: 40px 45px;
+            margin: 60px 0 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-hero::before {
+            content: '\201C';
+            font-size: 7rem;
+            color: rgba(212, 175, 55, 0.08);
+            position: absolute;
+            left: 20px;
+            bottom: -20px;
+            font-family: Georgia, serif;
+        }
+        .quote-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.08);
+        }
+        .quote-hero i {
+            font-size: 2.4rem;
+            color: #d4af37;
+            opacity: 0.7;
+            margin-left: 18px;
+        }
+        .quote-hero p {
+            font-size: 1.7rem;
+            font-weight: 300;
+            color: #f0e4d0;
+            line-height: 1.9;
+        }
+        .quote-hero .author {
+            display: block;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #b8a58a;
+            letter-spacing: 4px;
+        }
+
+        /* ============================================================
+                   ICON GRID (نمادها)
+                   ============================================================ */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
+        .icon-card {
+            background: #16120f;
+            padding: 30px 18px;
+            border-radius: 30px 10px 30px 10px;
+            text-align: center;
+            border: 1px solid #2a1f18;
+            transition: 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #a5853a);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: 0.5s;
+        }
+        .icon-card:hover::before {
+            transform: scaleX(1);
+        }
+        .icon-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #c9a86a;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        .icon-card i {
+            font-size: 3.6rem;
+            color: #d4af37;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .icon-card span {
+            font-size: 1rem;
+            color: #cfc1ab;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+                   QUOTE GRID (سخنان ناب)
+                   ============================================================ */
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin: 30px 0 60px;
+        }
+        .quote-item {
+            background: #15110e;
+            padding: 32px 28px;
+            border-radius: 24px;
+            border-bottom: 5px solid #c9a86a;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            cursor: pointer;
+        }
+        .quote-item:hover {
+            transform: translateY(-8px);
+            background: #1e1914;
+            border-bottom-color: #eac273;
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.06);
+        }
+        .quote-item i {
+            font-size: 2rem;
+            color: #d4af37;
+            opacity: 0.6;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .quote-item p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: #e8dcc8;
+            line-height: 1.9;
+        }
+        .quote-item .src {
+            display: block;
+            margin-top: 18px;
+            font-size: 0.9rem;
+            color: #9a8a78;
+            letter-spacing: 2px;
+        }
+
+        /* ============================================================
+                   TIMELINE (زندگی‌نامه)
+                   ============================================================ */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 30px 0 50px;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #16120f;
+            padding: 22px 30px;
+            border-radius: 18px;
+            border-right: 5px solid #d4af37;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .timeline-item:hover {
+            background: #1e1914;
+            transform: translateX(-8px);
+        }
+        .timeline-item .year {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #d4af37;
+            min-width: 100px;
+        }
+        .timeline-item .desc {
+            color: #cfc1ab;
+            font-size: 1.05rem;
+        }
+        .timeline-item .desc i {
+            color: #d4af37;
+            margin-left: 10px;
+        }
+
+        /* ============================================================
+                   GALLERY (پارالکس ساده)
+                   ============================================================ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0 50px;
+        }
+        .gallery-item {
+            height: 220px;
+            background: #1f1914;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #d4af37;
+            border: 1px solid #2a1f18;
+            transition: 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-item span {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: #e8dcc8;
+            letter-spacing: 2px;
+            backdrop-filter: blur(4px);
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: #d4af37;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.05);
+        }
+        .gallery-item:nth-child(1) {
+            background: linear-gradient(135deg, #1f1712, #2a1f18);
+        }
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(135deg, #1a1410, #231d18);
+        }
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(135deg, #17120e, #1f1914);
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        footer {
+            background: #0f0d0b;
+            padding: 60px 0 35px;
+            margin-top: 60px;
+            border-top: 2px solid #2a1f18;
+            text-align: center;
+        }
+        footer .f-logo {
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #e8dcc8;
+        }
+        footer .f-logo span {
+            color: #d4af37;
+        }
+        footer .f-sub {
+            color: #7a6a58;
+            letter-spacing: 6px;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        footer .social {
+            margin: 25px 0 20px;
+        }
+        footer .social i {
+            font-size: 2rem;
+            margin: 0 16px;
+            color: #6a5a48;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        footer .social i:hover {
+            color: #d4af37;
+            transform: translateY(-6px) scale(1.1);
+        }
+        footer .copy {
+            color: #5f5242;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+        }
+        footer .copy i {
+            color: #c9a86a;
+            margin-left: 10px;
+        }
+
+        /* ============================================================
+                   MODAL (پنجره بازشو حرفه‌ای)
+                   ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #1f1914, #14100d);
+            max-width: 550px;
+            width: 90%;
+            padding: 45px 40px 35px;
+            border-radius: 30px;
+            border: 1px solid #c9a86a;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(212, 175, 55, 0.06);
+            text-align: center;
+            transform: scale(0.9) translateY(30px);
+            transition: 0.4s ease;
+            position: relative;
+        }
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-box .modal-icon {
+            font-size: 4rem;
+            color: #d4af37;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .modal-box .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f5e7d3;
+            margin-bottom: 10px;
+        }
+        .modal-box .modal-desc {
+            font-size: 1.05rem;
+            color: #cfc1ab;
+            line-height: 2;
+            margin-bottom: 6px;
+        }
+        .modal-box .modal-sub {
+            font-size: 0.9rem;
+            color: #9a8a78;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+        .modal-box .modal-close {
+            margin-top: 25px;
+            padding: 12px 40px;
+            border: 2px solid #d4af37;
+            border-radius: 60px;
+            background: transparent;
+            color: #d4af37;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            font-family: 'Vazir', sans-serif;
+            letter-spacing: 2px;
+        }
+        .modal-box .modal-close:hover {
+            background: #d4af37;
+            color: #0c0a09;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .modal-box .modal-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #a5853a);
+            margin: 14px auto 18px;
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 900px) {
+            .hero .logo-main {
+                font-size: 3.8rem;
+                letter-spacing: 6px;
+            }
+            .hero .logo-sub {
+                font-size: 1.3rem;
+                letter-spacing: 6px;
+            }
+            .quote-hero p {
+                font-size: 1.3rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .modal-box {
+                padding: 35px 25px 30px;
+            }
+            .modal-box .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero .logo-main {
+                font-size: 2.6rem;
+                letter-spacing: 4px;
+            }
+            .hero .logo-sub {
+                font-size: 1rem;
+                letter-spacing: 4px;
+            }
+            .hero .tagline {
+                font-size: 1rem;
+            }
+            .navbar .container {
+                gap: 12px;
+            }
+            .navbar a {
+                font-size: 0.85rem;
+                padding: 4px 10px;
+            }
+            .quote-hero {
+                padding: 25px 20px;
+            }
+            .quote-hero p {
+                font-size: 1.1rem;
+            }
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .timeline-item .year {
+                min-width: auto;
+                font-size: 1.4rem;
+            }
+            .icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .modal-box {
+                padding: 28px 18px 25px;
+            }
+            .modal-box .modal-icon {
+                font-size: 3rem;
+            }
+            .modal-box .modal-title {
+                font-size: 1.3rem;
+            }
+            .modal-box .modal-desc {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ============================================================
+                   EXTRA: FLOATING BACK TO TOP
+                   ============================================================ */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #d4af37;
+            color: #0c0a09;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: 0.4s;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .back-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        .back-top:hover {
+            background: #eac273;
+            transform: scale(1.1) translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <div class="back-top" id="backTop" title="بازگشت به بالا">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <i class="fas fa-crown modal-icon" id="modalIcon"></i>
+            <div class="modal-title" id="modalTitle">عنوان</div>
+            <div class="modal-divider"></div>
+            <div class="modal-desc" id="modalDesc">توضیحات</div>
+            <div class="modal-sub" id="modalSub">زیرنویس</div>
+            <button class="modal-close" id="modalClose">بستن</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="bg-pattern"></div>
+        <div class="hero-content container">
+            <div class="logo-main">کوروش <span>مدیا</span></div>
+            <div class="logo-sub">
+                <i class="fas fa-chevron-left"></i> CYRUS MEDIA <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="divider-line"></div>
+            <div class="tagline">
+                <i class="fas fa-quote-right"></i>
+                سخنان ناب · تاریخ باشکوه · هویت جاودان
+                <i class="fas fa-quote-left"></i>
+            </div>
+            <a href="#quotes" class="btn-cyrus">
+                <i class="fas fa-feather-alt"></i> سخنان کوروش
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#home"><i class="fas fa-home"></i> خانه</a>
+            <a href="#quotes"><i class="fas fa-feather-alt"></i> سخنان</a>
+            <a href="#icons"><i class="fas fa-crown"></i> نمادها</a>
+            <a href="#biography"><i class="fas fa-history"></i> زندگینامه</a>
+            <a href="#gallery"><i class="fas fa-images"></i> گالری</a>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    MAIN
+    ============================================================ -->
+    <main class="container">
+
+        <!-- ===== QUOTE HERO ===== -->
+        <div class="quote-hero" data-type="quote" data-title="سخن برتر کوروش" data-desc="هر زمان که توانستی، چونان آزادی‌بخش عمل کن. آزادی، منزلت و ثروت، این سه با هم بزرگ‌ترین خوشبختی انسان را تشکیل می‌دهند." data-sub="— کوروش بزرگ">
+            <i class="fas fa-quote-right"></i>
+            <p>
+                «هر زمان که توانستی، چونان آزادی‌بخش عمل کن.
+                آزادی، منزلت و ثروت، این سه با هم بزرگ‌ترین خوشبختی انسان را تشکیل می‌دهند.»
+            </p>
+            <span class="author">— کوروش بزرگ</span>
+        </div>
+
+        <!-- ===== ICONS ===== -->
+        <div id="icons">
+            <h2 class="section-title"><i class="fas fa-gem"></i> نمادهای کوروش مدیا</h2>
+        </div>
+        <div class="icon-grid">
+            <div class="icon-card" data-type="icon" data-title="شیر و خورشید" data-desc="نماد قدرت و شکوه شاهنشاهی هخامنشی. این نشان، یادآور دلاوری و عظمت ایران باستان است." data-sub="نماد قدرت">
+                <i class="fas fa-lion"></i><span>شیر و خورشید</span>
+            </div>
+            <div class="icon-card" data-type="icon" data-title="فروهر" data-desc="نماد جاودانگی و روان نیک. فروهر در فرهنگ ایران باستان، نشان‌دهندهٔ فروغ ایزدی و هویت ایرانی است." data-sub="نماد جاودانگی">
+                <i class="fas fa-winged"></i><span>فروهر</span>
+            </div>
+            <div class="icon-card" data-type="icon" data-title="تخت جمشید" data-desc="شکوه‌آفرین‌ترین میراث هخامنشیان. تخت جمشید، نماد اتحاد، هنر و معماری بی‌نظیر ایران باستان است." data-sub="نماد شکوه">
+                <i class="fas fa-landmark"></i><span>تخت جمشید</span>
+            </div>
+            <div class="icon-card" data-type="icon" data-title="استوانه کوروش" data-desc="نخستین منشور حقوق بشر در تاریخ. استوانه کوروش، پیام‌آور آزادی، عدالت و مدارا برای تمام دوران‌هاست." data-sub="نماد عدالت">
+                <i class="fas fa-scroll"></i><span>استوانه کوروش</span>
+            </div>
+            <div class="icon-card" data-type="icon" data-title="شاهنشاه" data-desc="لقب بزرگ‌ترین پادشاهان ایران باستان. کوروش به عنوان شاهنشاه، الگوی رهبری و انسان‌دوستی در جهان شناخته می‌شود." data-sub="نماد رهبری">
+                <i class="fas fa-crown"></i><span>شاهنشاه</span>
+            </div>
+            <div class="icon-card" data-type="icon" data-title="درفش کاویانی" data-desc="پرچم اسطوره‌ای ایران باستان. درفش کاویانی، نماد هویت، استقلال و افتخار ایرانیان در تمام اعصار است." data-sub="نماد هویت">
+                <i class="fas fa-flag"></i><span>درفش کاویانی</span>
+            </div>
+        </div>
+
+        <!-- ===== QUOTES GRID ===== -->
+        <div id="quotes">
+            <h2 class="section-title"><i class="fas fa-feather-alt"></i> سخنان ناب کوروش</h2>
+        </div>
+        <div class="quote-grid">
+            <div class="quote-item" data-type="quote" data-title="سخن ناب کوروش" data-desc="تنوع در مشورت، وحدت در فرماندهی. این اصل، رمز پیروزی و همبستگی در تمام دوران‌هاست." data-sub="— کوروش بزرگ">
+                <i class="fas fa-quote-right"></i>
+                <p>«تنوع در مشورت، وحدت در فرماندهی.»</p>
+                <span class="src">— کوروش بزرگ</span>
+            </div>
+            <div class="quote-item" data-type="quote" data-title="سخن ناب کوروش" data-desc="همه‌ی انسان‌ها دارای نقاط ضعف هستند؛ و هر کس به دنبال دوستی بدون عیب بگردد، هرگز آنچه را می‌جوید نخواهد یافت. این پیام، آموزنده‌ی مدارا و پذیرش است." data-sub="— کوروش بزرگ">
+                <i class="fas fa-quote-right"></i>
+                <p>«همه‌ی انسان‌ها دارای نقاط ضعف هستند؛ و هر کس به دنبال دوستی بدون عیب بگردد، هرگز آنچه را می‌جوید نخواهد یافت.»</p>
+                <span class="src">— کوروش بزرگ</span>
+            </div>
+            <div class="quote-item" data-type="quote" data-title="سخن ناب کوروش" data-desc="ای مرد، هر که هستی و از هر کجا می‌آیی... بر این اندک خاک که استخوان مرا پوشانده است، خرده مگیر. این پیام، فروتنی و خاکساری بزرگ‌ترین شاه جهان را نشان می‌دهد." data-sub="— بر سنگ آرامگاه کوروش">
+                <i class="fas fa-quote-right"></i>
+                <p>«ای مرد، هر که هستی و از هر کجا می‌آیی... بر این اندک خاک که استخوان مرا پوشانده است، خرده مگیر.»</p>
+                <span class="src">— بر سنگ آرامگاه کوروش</span>
+            </div>
+            <div class="quote-item" data-type="quote" data-title="سخن ناب کوروش" data-desc="ترس و امید، دو نیروی بزرگند؛ اما عشق به آزادی از هر دو نیرومندتر است. این کلام، نشان‌دهندهٔ عشق بی‌پایان کوروش به آزادی است." data-sub="— کوروش بزرگ">
+                <i class="fas fa-quote-right"></i>
+                <p>«ترس و امید، دو نیروی بزرگند؛ اما عشق به آزادی از هر دو نیرومندتر است.»</p>
+                <span class="src">— کوروش بزرگ</span>
+            </div>
+        </div>
+
+        <!-- ===== BIOGRAPHY / TIMELINE ===== -->
+        <div id="biography">
+            <h2 class="section-title"><i class="fas fa-history"></i> زندگینامه کوروش بزرگ</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item" data-type="timeline" data-title="تولد کوروش بزرگ" data-desc="۵۷۶ پیش از میلاد: کوروش در آنشان (استان فارس امروزی) متولد شد. او از همان کودکی، نشانه‌های یک رهبر بزرگ را آشکار کرد." data-sub="آغاز یک افسانه">
+                <div class="year">۵۷۶ پ.م</div>
+                <div class="desc"><i class="fas fa-star"></i> تولد کوروش در آنشان (استان فارس امروزی)</div>
+            </div>
+            <div class="timeline-item" data-type="timeline" data-title="بنیان‌گذاری هخامنشی" data-desc="۵۵۹ پیش از میلاد: کوروش با شجاعت و دوراندیشی، شاهنشاهی هخامنشی را بنیان نهاد و بزرگ‌ترین امپراتوری تاریخ را شکل داد." data-sub="شکل‌گیری یک امپراتوری">
+                <div class="year">۵۵۹ پ.م</div>
+                <div class="desc"><i class="fas fa-crown"></i> به سلطنت رسیدن و بنیان‌گذاری شاهنشاهی هخامنشی</div>
+            </div>
+            <div class="timeline-item" data-type="timeline" data-title="منشور حقوق بشر" data-desc="۵۳۹ پیش از میلاد: کوروش پس از فتح بابل، نخستین منشور حقوق بشر را صادر کرد. این سند، آزادی و عدالت را برای همهٔ انسان‌ها به ارمغان آورد." data-sub="نخستین اعلامیه حقوق بشر">
+                <div class="year">۵۳۹ پ.م</div>
+                <div class="desc"><i class="fas fa-scroll"></i> فتح بابل و صدور منشور حقوق بشر (استوانه کوروش)</div>
+            </div>
+            <div class="timeline-item" data-type="timeline" data-title="درگذشت کوروش" data-desc="۵۳۰ پیش از میلاد: کوروش بزرگ در پاسارگاد، آرامگاه خود را برگزید و با افتخار، به دیدار ایزدان شتافت. آرامگاه او تا همیشه، نماد فروتنی و عظمت است." data-sub="پایان یک حماسه">
+                <div class="year">۵۳۰ پ.م</div>
+                <div class="desc"><i class="fas fa-mountain"></i> درگذشت کوروش بزرگ در پاسارگاد</div>
+            </div>
+        </div>
+
+        <!-- ===== GALLERY ===== -->
+        <div id="gallery">
+            <h2 class="section-title"><i class="fas fa-images"></i> گالری تصاویر</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item" data-type="gallery" data-title="تخت جمشید" data-desc="تخت جمشید، شکوه‌آفرین‌ترین میراث هخامنشیان. این مجموعهٔ بی‌نظیر، نماد اتحاد، هنر و معماری ایران باستان است و هر ساله گردشگران بسیاری را به خود جذب می‌کند." data-sub="میراث جهانی یونسکو">
+                <i class="fas fa-landmark"></i>
+                <span>تخت جمشید</span>
+            </div>
+            <div class="gallery-item" data-type="gallery" data-title="استوانه کوروش" data-desc="استوانه کوروش، نخستین منشور حقوق بشر در تاریخ است. این اثر ارزشمند، پیام‌آور آزادی، عدالت و مدارا برای تمام دوران‌ها و نسل‌هاست." data-sub="کهن‌ترین منشور حقوق بشر">
+                <i class="fas fa-scroll"></i>
+                <span>استوانه کوروش</span>
+            </div>
+            <div class="gallery-item" data-type="gallery" data-title="آرامگاه کوروش" data-desc="آرامگاه کوروش در پاسارگاد، ساده اما باشکوه است. این بنا، نماد فروتنی و عظمت بزرگ‌ترین شاه جهان است که تا همیشه جاودان خواهد ماند." data-sub="نماد فروتنی و عظمت">
+                <i class="fas fa-mountain"></i>
+                <span>آرامگاه کوروش</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="f-logo">کوروش <span>مدیا</span></div>
+            <div class="f-sub">CYRUS MEDIA · یادآور شکوه ایران</div>
+            <div class="social">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-telegram"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-spotify"></i>
+            </div>
+            <div class="copy">
+                <i class="fas fa-crown"></i> همه حقوق محفوظ است · ۱۴۰۵
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT (پویا و حرفه‌ای با مودال)
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- PRELOADER ----
+            window.addEventListener('load', function() {
+                const preloader = document.getElementById('preloader');
+                if (preloader) {
+                    setTimeout(() => {
+                        preloader.classList.add('hide');
+                    }, 600);
+                }
+            });
+
+            // ---- BACK TO TOP ----
+            const backTop = document.getElementById('backTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    backTop.classList.add('show');
+                } else {
+                    backTop.classList.remove('show');
+                }
+            });
+            backTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ---- NAVBAR SMOOTH SCROLL ----
+            document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        const navHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPos = target.getBoundingClientRect().top + window.pageYOffset - navHeight -
+                            10;
+                        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ============================================================
+            // MODAL SYSTEM (پنجره بازشو حرفه‌ای)
+            // ============================================================
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalSub = document.getElementById('modalSub');
+            const modalClose = document.getElementById('modalClose');
+
+            function openModal(icon, title, desc, sub) {
+                modalIcon.className = icon + ' modal-icon';
+                modalTitle.textContent = title;
+                modalDesc.textContent = desc;
+                modalSub.textContent = sub || '';
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // بستن با دکمه
+            modalClose.addEventListener('click', closeModal);
+
+            // بستن با کلیک روی پس‌زمینه
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // بستن با کلید ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // ============================================================
+            // کلیک روی کارت‌های آیکون
+            // ============================================================
+            document.querySelectorAll('.icon-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const icon = this.querySelector('i')?.className || 'fas fa-crown';
+                    const title = this.dataset.title || 'نماد';
+                    const desc = this.dataset.desc || 'نمادی از شکوه و عظمت کوروش بزرگ';
+                    const sub = this.dataset.sub || '';
+                    openModal(icon, title, desc, sub);
+                });
+            });
+
+            // ============================================================
+            // کلیک روی کارت‌های سخن (quote-grid)
+            // ============================================================
+            document.querySelectorAll('.quote-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const icon = this.querySelector('i')?.className || 'fas fa-quote-right';
+                    const title = this.dataset.title || 'سخن ناب کوروش';
+                    const desc = this.dataset.desc || 'سخنی ارزشمند از کوروش بزرگ';
+                    const sub = this.dataset.sub || '— کوروش بزرگ';
+                    openModal(icon, title, desc, sub);
+                });
+            });
+
+            // ============================================================
+            // کلیک روی کارت سخن برتر (quote-hero)
+            // ============================================================
+            document.querySelector('.quote-hero')?.addEventListener('click', function() {
+                const icon = 'fas fa-quote-right';
+                const title = this.dataset.title || 'سخن برتر کوروش';
+                const desc = this.dataset.desc || 'هر زمان که توانستی، چونان آزادی‌بخش عمل کن. آزادی، منزلت و ثروت، این سه با هم بزرگ‌ترین خوشبختی انسان را تشکیل می‌دهند.';
+                const sub = this.dataset.sub || '— کوروش بزرگ';
+                openModal(icon, title, desc, sub);
+            });
+
+            // ============================================================
+            // کلیک روی آیتم‌های تایم‌لاین
+            // ============================================================
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const icon = this.querySelector('i')?.className || 'fas fa-history';
+                    const title = this.dataset.title || 'رویداد تاریخی';
+                    const desc = this.dataset.desc || 'رویدادی مهم در زندگی کوروش بزرگ';
+                    const sub = this.dataset.sub || '';
+                    openModal(icon, title, desc, sub);
+                });
+            });
+
+            // ============================================================
+            // کلیک روی آیتم‌های گالری
+            // ============================================================
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const icon = this.querySelector('i')?.className || 'fas fa-image';
+                    const title = this.dataset.title || 'تصویر';
+                    const desc = this.dataset.desc || 'یادگاری ارزشمند از دوران هخامنشی';
+                    const sub = this.dataset.sub || '';
+                    openModal(icon, title, desc, sub);
+                });
+            });
+
+            // ============================================================
+            // CONSOLE WELCOME
+            // ============================================================
+            console.log('%c🏛️ کوروش مدیا | Cyrus Media ', 'background: #d4af37; color: #0c0a09; font-size: 22px; font-weight: bold; padding: 14px 24px; border-radius: 12px;');
+            console.log('%cسخنان ناب کوروش بزرگ، هویت جاودان ایران زمین', 'color: #d4af37; font-size: 15px; font-style: italic;');
+
+        })();
+    </script>
+
+</body>
+</html>
